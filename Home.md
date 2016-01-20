@@ -108,3 +108,26 @@ In conditions that masks and filters have been set. This function can only get f
 "*len*" represents the data length.
 
 "*buf*" is where you store the data.
+
+## FAQ
+### How to Change SS Pin
+
+The SPI SS pin is default D9, you can change it to D10 easily.
+
+Firstly, cut off the copper wire between CS and digital 9 via a knife, then do some soldering just like the following image
+
+![](http://www.seeedstudio.com/wiki/images/thumb/b/b5/CAN_BUS_CHANGE_CS.png/600px-CAN_BUS_CHANGE_CS.png)
+
+### How to remove the terminal resistor
+
+There's a 62 Ohm(120 Ohm in version 1.1 hardware) on CAN BUS Shield. Sometime it's not need. You can remove it easily, just as follow:
+
+![](http://www.seeedstudio.com/wiki/images/thumb/6/6a/P1.jpg/600px-P1.jpg)
+
+##Resources
+
+- [CAN-BUS Shield V1.2 Schmatics](http://www.seeedstudio.com/wiki/File:CAN-BUS_Shield_v1.2.pdf)
+- [CAN-BUS Shield V1.2 eagle file](http://www.seeedstudio.com/wiki/File:CAN-BUS_Shield_v1.2_sch_pcb.zip)
+- [CAN-BUS Source code file for Arduino 1.0](https://github.com/Seeed-Studio/CAN_BUS_Shield)
+- [MCP2515 datasheet](http://www.seeedstudio.com/wiki/images/8/83/MCP2515.pdf)
+- [MCP2551 datasheet](http://www.seeedstudio.com/wiki/images/8/8c/Mcp2551en.pdf)
