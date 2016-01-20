@@ -2,7 +2,7 @@ CAN-BUS is a common industrial bus because of its long travel distance, medium c
 
 ![](http://www.seeedstudio.com/wiki/images/thumb/b/b0/CAN-BUS_Shield_V1.2.jpg/400px-CAN-BUS_Shield_V1.2.jpg)
 
-# Features
+## Features
 * Implements CAN V2.0B at up to 1 Mb/s
 * SPI Interface up to 10 MHz
 * Standard (11 bit) and extended (29 bit) data and remote frames
@@ -10,7 +10,7 @@ CAN-BUS is a common industrial bus because of its long travel distance, medium c
 * Industrial standard 9 pin sub-D connector
 * Two LED indicators
 
-# Specifications
+## Specifications
 * Voltage：5V
 * Dimensions： 68x53mm
 * Net Weight：50g
@@ -22,24 +22,24 @@ CAN-BUS is a common industrial bus because of its long travel distance, medium c
 
 **You can just cut P1 in the PCB with a knife, or just remove R3 on the PCB.**
 
-# Demonstration
+## Demonstration
 ![](http://www.seeedstudio.com/wiki/images/thumb/7/76/Can_1.jpg/800px-Can_1.jpg)
 
-1. Download the CAN-BUS Source code file for Arduino 1.0 and release it in the libraries file in the Arduino-1.0 program.: ..\arduino-1.0\libraries.
+1.Download the CAN-BUS Source code file for Arduino 1.0 and release it in the libraries file in the Arduino-1.0 program.: ..\arduino-1.0\libraries.
 
 If the folder name include "-master", just remove it.
 
-2. Open the Arduino-1.0, and you will find 3 examples: receive_check ,send and receive_interrupt. Here we'll use send and receive_check, open it then you should get two programming windows now.
+2.Open the Arduino-1.0, and you will find 3 examples: receive_check ,send and receive_interrupt. Here we'll use send and receive_check, open it then you should get two programming windows now.
 
 ![](http://www.seeedstudio.com/wiki/images/thumb/8/82/Open_CAN_BUS_examples.jpg/400px-Open_CAN_BUS_examples.jpg)
 
-3. Upload two examples to two boards separately. Choose the board via the path: Tools -->Serial Port-->COMX. Note down which board is assigned as a "send" node and which board is assigned as a "receive" node.
+3.Upload two examples to two boards separately. Choose the board via the path: Tools -->Serial Port-->COMX. Note down which board is assigned as a "send" node and which board is assigned as a "receive" node.
 
-4. Open the "Serial Monitor" on the "receive" COM, you will get message sent from the "send" node. Here we have the preset message "0 1 2 3 4 5 6 7" showing in the following picture.
+4.Open the "Serial Monitor" on the "receive" COM, you will get message sent from the "send" node. Here we have the preset message "0 1 2 3 4 5 6 7" showing in the following picture.
 
 ![](http://www.seeedstudio.com/wiki/images/thumb/4/49/CAN_BUS_message.jpg/400px-CAN_BUS_message.jpg)
 
-# Reference
+## Reference
 
 1.Set the BaudRate
 
