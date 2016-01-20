@@ -41,7 +41,7 @@ If the folder name include "-master", just remove it.
 
 ## Reference
 
-1.Set the BaudRate
+**1.Set the BaudRate**
 
 This function is used to initialize the baudrate of the CAN Bus system.
 
@@ -49,20 +49,20 @@ The available baudrates are listed as follws:
 
 `CAN_5KBPS, CAN_10KBPS, CAN_20KBPS, CAN_40KBPS, CAN_50KBPS, CAN_80KBPS, CAN_100KBPS, CAN_125KBPS, CAN_200KBPS, CAN_250KBPS, CAN_500KBPS and CAN_1000KBPS`
 
-2.Set Receive Mask and Filter
+**2.Set Receive Mask and Filter**
 There are 2 receive mask registers and 5 filter registers on the controller chip that guarantee you get data from the target device. They are useful especially in a large network consisting of numerous nodes.
 
 We provide two functions for you to utilize these mask and filter registers. They are:
 
 `init_Mask(unsigned char num, unsigned char ext, unsigned char ulData); & init_Filt(unsigned char num, unsigned char ext, unsigned char ulData);`
 
-"num" represents which register to use. You can fill 0 or 1 for mask and 0 to 5 for filter.
+"*num*" represents which register to use. You can fill 0 or 1 for mask and 0 to 5 for filter.
 
-"ext" represents the status of the frame. 0 means it's a mask or filter for a standard frame. 1 means it's for a extended frame.
+"*ext*" represents the status of the frame. 0 means it's a mask or filter for a standard frame. 1 means it's for a extended frame.
 
-"ulData" represents the content of the mask of filter.
+"*ulData*" represents the content of the mask of filter.
 
-3.Check Receive
+**3.Check Receive**
 
 The MCP2515 can operate in either a polled mode, where the software checks for a received frame, or using additional pins to signal that a frame has been received or transmit completed. Use the following function to poll for received frames.
 
@@ -70,34 +70,34 @@ The MCP2515 can operate in either a polled mode, where the software checks for a
 
 The function will return 1 if a frame arrives, and 0 if nothing arrives.
 
-4.Get CAN ID
+**4.Get CAN ID**
 
 When some data arrive, you can use the following function to get the CAN ID of the "send" node.
 
 `INT32U MCP_CAN::getCanId(void)`
 
-5.Send Data
+**5.Send Data**
 
 `CAN.sendMsgBuf(INT8U id, INT8U ext, INT8U len, data_buf);`
 
 is a function to send data onto the bus. In which:
 
-"id" represents where the data come from.
+"*id*" represents where the data come from.
 
-"ext" represents the status of the frame. '0' means standard frame. '1' means extended frame.
+"*ext*" represents the status of the frame. '0' means standard frame. '1' means extended frame.
 
-"len" represents the length of this frame.
+"*len*" represents the length of this frame.
 
-"data_buf" is the content of this message.
+"*data_buf*" is the content of this message.
 
 For example, In the 'send' example, we have:
 
   
-unsigned char stmp[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    unsigned char stmp[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    
+    CAN.sendMsgBuf(0x00, 0, 8, stmp); //send out the message 'stmp' to the bus and tell other devices this is a standard frame from 0x00.
 
-CAN.sendMsgBuf(0x00, 0, 8, stmp); //send out the message 'stmp' to the bus and tell other devices this is a standard frame from 0x00.
-
-6. Receive Data
+**6.Receive Data**
 
 The following function is used to receive data on the 'receive' node:
 
@@ -105,6 +105,6 @@ The following function is used to receive data on the 'receive' node:
 
 In conditions that masks and filters have been set. This function can only get frames that meet the requirements of masks and filters.
 
-"len" represents the data length.
+"*len*" represents the data length.
 
-"buf" is where you store the data.
+"*buf*" is where you store the data.
